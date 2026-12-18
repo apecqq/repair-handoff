@@ -1,0 +1,8 @@
+--- a/starter.py
++++ b/starter.py
+@@ -6,4 +6,4 @@
+         return "REPAIR"
+     if retest == "pending":
+         return "RETEST"
+-    return "CLOSE" if retest else "REWORK"
++    return "CLOSE" if retest == "pass" else "REWORK"

@@ -1,0 +1,52 @@
+CPython 3.12.16 Linux x86_64
+Source type: ZIP
+verify.py SHA-256 (LF) 32c5212ff82c0dc185a2ed9f55e3e9303d03659298caeeb43e7f8741884f33a5
+starter.py SHA-256 (LF) 600f54b6cb7f7a5abf194c64e4449b8a3b1647f88cdb490d8b45782d83ebfd49
+ticket.py SHA-256 (LF) 3d6ce0abf9d61cff0e27c13ae2a4f52cdba2c13eaf14aa884108616ffdbd1689
+replay.py SHA-256 (LF) 3a1f888e18c00ef96593d615934662308bdb6b9953004c24aac831d42a4229d7
+Candidate: builder SHA-256 (LF) 3d6ce0abf9d61cff0e27c13ae2a4f52cdba2c13eaf14aa884108616ffdbd1689
+original
+python -E -S -B verify.py starter | exit 1
+01 PASS False, 'pending' -> REPAIR (expected REPAIR)
+02 PASS False, 'pass' -> REPAIR (expected REPAIR)
+03 PASS False, 'fail' -> REPAIR (expected REPAIR)
+04 PASS True, 'pending' -> RETEST (expected RETEST)
+05 FAIL True, 'fail' -> CLOSE (expected REWORK)
+06 PASS True, 'pass' -> CLOSE (expected CLOSE)
+07 PASS True, 'unknown' -> INVALID (expected INVALID)
+08 PASS 'false', 'pass' -> INVALID (expected INVALID)
+09 PASS 1, 'pass' -> INVALID (expected INVALID)
+10 PASS False, None -> INVALID (expected INVALID)
+9/10
+candidate
+python -E -S -B verify.py starter | exit 0
+01 PASS False, 'pending' -> REPAIR (expected REPAIR)
+02 PASS False, 'pass' -> REPAIR (expected REPAIR)
+03 PASS False, 'fail' -> REPAIR (expected REPAIR)
+04 PASS True, 'pending' -> RETEST (expected RETEST)
+05 PASS True, 'fail' -> REWORK (expected REWORK)
+06 PASS True, 'pass' -> CLOSE (expected CLOSE)
+07 PASS True, 'unknown' -> INVALID (expected INVALID)
+08 PASS 'false', 'pass' -> INVALID (expected INVALID)
+09 PASS 1, 'pass' -> INVALID (expected INVALID)
+10 PASS False, None -> INVALID (expected INVALID)
+10/10
+python -E -S -B probe.py | exit 0
+JSON sample grid passed: 6 valid, 264 invalid (overlaps verify.py)
+restored
+python -E -S -B verify.py starter | exit 1
+01 PASS False, 'pending' -> REPAIR (expected REPAIR)
+02 PASS False, 'pass' -> REPAIR (expected REPAIR)
+03 PASS False, 'fail' -> REPAIR (expected REPAIR)
+04 PASS True, 'pending' -> RETEST (expected RETEST)
+05 FAIL True, 'fail' -> CLOSE (expected REWORK)
+06 PASS True, 'pass' -> CLOSE (expected CLOSE)
+07 PASS True, 'unknown' -> INVALID (expected INVALID)
+08 PASS 'false', 'pass' -> INVALID (expected INVALID)
+09 PASS 1, 'pass' -> INVALID (expected INVALID)
+10 PASS False, None -> INVALID (expected INVALID)
+9/10
+Candidate matches ticket.py (LF): True
+python -E -S -B replay.py | exit 0
+Reference replay child statuses: exit 1, exit 0, exit 1, exit 1
+Audit passed.
